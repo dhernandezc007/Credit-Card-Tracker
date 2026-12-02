@@ -1,5 +1,5 @@
-Credit Card Tracker (Zorro's Debt Manager)
-This JavaFX application is designed to help Zorro manage his various credit cards. 
+Credit Card Tracker 
+This JavaFX application is designed to help Michael Scott manage his various credit cards. 
 It allows for reading card data from files, tracking interest, adding new debt, and managing current balances through an interactive interface.
 
 Features
