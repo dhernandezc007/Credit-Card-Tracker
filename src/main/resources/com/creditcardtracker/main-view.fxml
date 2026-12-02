@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.CheckMenuItem?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ListView?>
+<?import javafx.scene.control.Menu?>
+<?import javafx.scene.control.MenuBar?>
+<?import javafx.scene.control.MenuItem?>
+<?import javafx.scene.control.SeparatorMenuItem?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.ToggleButton?>
+<?import javafx.scene.input.KeyCodeCombination?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane fx:id="root" xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.creditcardtracker.MainController" styleClass="app">
+
+    <top>
+        <VBox>
+            <MenuBar useSystemMenuBar="true">
+                <Menu text="File">
+                    <MenuItem text="Open…" onAction="#onOpenFile">
+                        <accelerator><KeyCodeCombination code="O" control="UP" meta="UP" shift="UP" alt="UP" shortcut="DOWN"/></accelerator>
+                    </MenuItem>
+                    <MenuItem text="Save" onAction="#onSave">
+                        <accelerator><KeyCodeCombination code="S" control="UP" meta="UP" shift="UP" alt="UP" shortcut="DOWN"/></accelerator>
+                    </MenuItem>
+                    <MenuItem text="Save As…" onAction="#onSaveAs">
+                        <accelerator><KeyCodeCombination code="S" control="UP" meta="UP" shift="DOWN" alt="UP" shortcut="DOWN"/></accelerator>
+                    </MenuItem>
+                    <SeparatorMenuItem/>
+                    <MenuItem text="Exit" onAction="#onExit"/>
+                </Menu>
+                <Menu text="Card">
+                    <MenuItem text="Add Card…" onAction="#onAddCard">
+                        <accelerator><KeyCodeCombination code="N" control="UP" meta="UP" shift="UP" alt="UP" shortcut="DOWN"/></accelerator>
+                    </MenuItem>
+                    <MenuItem text="Payment / Charge…" onAction="#onTransaction"/>
+                    <MenuItem text="Delete Card" onAction="#onDelete"/>
+                </Menu>
+                <Menu text="View">
+                    <CheckMenuItem fx:id="menuDark" text="Dark Mode">
+                        <accelerator><KeyCodeCombination code="D" control="UP" meta="UP" shift="DOWN" alt="UP" shortcut="DOWN"/></accelerator>
+                    </CheckMenuItem>
+                </Menu>
+            </MenuBar>
+
+            <!-- Header: brand + summary tiles -->
+            <HBox styleClass="header" spacing="14">
+                <StackPane styleClass="logo"><Label text="\$" styleClass="logo-text"/></StackPane>
+                <VBox spacing="2" styleClass="brand">
+                    <Label text="Credit Card Tracker" styleClass="app-title"/>
+                    <Label fx:id="lblSubtitle" styleClass="app-subtitle"/>
+                </VBox>
+                <Region HBox.hgrow="ALWAYS"/>
+                <VBox styleClass="stat">
+                    <Label text="TOTAL OWED" styleClass="stat-label"/>
+                    <Label fx:id="lblTotalOwed" styleClass="stat-value"/>
+                </VBox>
+                <VBox styleClass="stat">
+                    <Label text="TOTAL INTEREST" styleClass="stat-label"/>
+                    <Label fx:id="lblTotalInterest" styleClass="stat-value"/>
+                </VBox>
+                <VBox styleClass="stat">
+                    <Label text="CARDS" styleClass="stat-label"/>
+                    <Label fx:id="lblCount" styleClass="stat-value"/>
+                </VBox>
+                <ToggleButton fx:id="darkToggle" styleClass="theme-toggle" focusTraversable="false"/>
+            </HBox>
+        </VBox>
+    </top>
+
+    <center>
+        <HBox spacing="18" styleClass="content">
+            <!-- Card list panel -->
+            <VBox spacing="12" styleClass="panel" HBox.hgrow="ALWAYS" minWidth="320">
+                <HBox spacing="8" styleClass="panel-header">
+                    <Label text="Your Cards" styleClass="panel-title"/>
+                    <Region HBox.hgrow="ALWAYS"/>
+                    <Button text="Open" onAction="#onOpenFile" styleClass="btn, btn-ghost"/>
+                    <Button text="Save" onAction="#onSave" styleClass="btn, btn-ghost"/>
+                    <Button text="+  Add Card" onAction="#onAddCard" styleClass="btn, btn-primary"/>
+                </HBox>
+                <TextField fx:id="searchField" promptText="Search cards…" styleClass="search"/>
+                <ListView fx:id="cardList" VBox.vgrow="ALWAYS" styleClass="card-list"/>
+            </VBox>
+
+            <!-- Details panel -->
+            <VBox spacing="16" styleClass="panel" prefWidth="340" minWidth="340" maxWidth="340">
+                <Label text="Card Details" styleClass="panel-title"/>
+
+                <StackPane fx:id="cardVisual" styleClass="credit-card" prefHeight="190">
+                    <VBox spacing="10" styleClass="credit-card-content">
+                        <HBox>
+                            <Region styleClass="chip" prefWidth="40" prefHeight="30" maxHeight="30"/>
+                            <Region HBox.hgrow="ALWAYS"/>
+                            <Label fx:id="lblCardRate" styleClass="cc-rate"/>
+                        </HBox>
+                        <Region VBox.vgrow="ALWAYS"/>
+                        <Label text="BALANCE" styleClass="cc-caption"/>
+                        <Label fx:id="lblCardBalance" styleClass="cc-balance"/>
+                        <Label fx:id="lblCardName" styleClass="cc-name"/>
+                    </VBox>
+                </StackPane>
+
+                <GridPane hgap="12" vgap="10" styleClass="details">
+                    <Label text="Amount Owed"   GridPane.rowIndex="0" GridPane.columnIndex="0" styleClass="field"/>
+                    <Label fx:id="lblOwed"      GridPane.rowIndex="0" GridPane.columnIndex="1" styleClass="value"/>
+                    <Label text="Interest Rate" GridPane.rowIndex="1" GridPane.columnIndex="0" styleClass="field"/>
+                    <Label fx:id="lblRate"      GridPane.rowIndex="1" GridPane.columnIndex="1" styleClass="value"/>
+                    <Label text="Interest Owed" GridPane.rowIndex="2" GridPane.columnIndex="0" styleClass="field"/>
+                    <Label fx:id="lblInterest"  GridPane.rowIndex="2" GridPane.columnIndex="1" styleClass="value"/>
+                </GridPane>
+
+                <Region VBox.vgrow="ALWAYS"/>
+                <Button fx:id="btnTransaction" text="Make Payment / Charge" onAction="#onTransaction"
+                        maxWidth="Infinity" styleClass="btn, btn-primary, btn-large"/>
+                <Button fx:id="btnDelete" text="Delete Card" onAction="#onDelete"
+                        maxWidth="Infinity" styleClass="btn, btn-danger"/>
+            </VBox>
+        </HBox>
+    </center>
+
+    <bottom>
+        <HBox spacing="10" styleClass="status-bar">
+            <Label fx:id="lblStatus" styleClass="status-text"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Label text="Michael Scott" styleClass="author"/>
+            <Button text="Save &amp; Exit" onAction="#onSaveAndExit" styleClass="btn, btn-ghost"/>
+        </HBox>
+    </bottom>
+</BorderPane>

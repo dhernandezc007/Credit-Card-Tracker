@@ -1,0 +1,262 @@
+/* ==========================================================
+   Credit Card Tracker theme
+   Colors are "looked-up" variables; .dark overrides them.
+   ========================================================== */
+
+.app {
+    -c-bg:        #eef1f7;
+    -c-surface:   #ffffff;
+    -c-surface-2: #f6f8fc;
+    -c-border:    #e1e6ef;
+    -c-text:      #1a2033;
+    -c-muted:     #6b7489;
+    -c-accent:    #5b5bd6;
+    -c-accent-2:  #7c5cff;
+    -c-accent-soft: #ecebff;
+    -c-debt:      #e5484d;
+    -c-credit:    #1f9d6b;
+    -c-danger:    #e5484d;
+    -c-danger-soft: #fdecec;
+    -c-shadow:    rgba(26, 32, 51, 0.08);
+
+    -fx-background-color: -c-bg;
+    -fx-font-family: "Segoe UI", "Helvetica Neue", "SF Pro Text", "Arial";
+    -fx-font-size: 13px;
+    -fx-text-fill: -c-text;
+}
+
+.app.dark {
+    -c-bg:        #0f1220;
+    -c-surface:   #181c2e;
+    -c-surface-2: #20253a;
+    -c-border:    #2a3048;
+    -c-text:      #e8ebf5;
+    -c-muted:     #8d96b0;
+    -c-accent:    #7c7cff;
+    -c-accent-2:  #a184ff;
+    -c-accent-soft: #262a4a;
+    -c-debt:      #ff6b6f;
+    -c-credit:    #3ddc97;
+    -c-danger:    #ff6b6f;
+    -c-danger-soft: #3a2024;
+    -c-shadow:    rgba(0, 0, 0, 0.35);
+}
+
+.app .label { -fx-text-fill: -c-text; }
+
+/* ---------- Header ---------- */
+
+.header {
+    -fx-padding: 18 24;
+    -fx-alignment: center-left;
+    -fx-background-color: linear-gradient(to right, #4338ca, #6d28d9 60%, #9333ea);
+}
+.logo {
+    -fx-background-color: rgba(255,255,255,0.18);
+    -fx-background-radius: 12;
+    -fx-min-width: 44; -fx-min-height: 44;
+    -fx-max-width: 44; -fx-max-height: 44;
+}
+.header .label.logo-text { -fx-text-fill: white; -fx-font-size: 22px; -fx-font-weight: bold; }
+.header .label.app-title { -fx-text-fill: white; -fx-font-size: 20px; -fx-font-weight: bold; }
+.header .label.app-subtitle { -fx-text-fill: rgba(255,255,255,0.75); -fx-font-size: 12px; }
+
+.stat {
+    -fx-background-color: rgba(255,255,255,0.14);
+    -fx-background-radius: 10;
+    -fx-padding: 8 16;
+    -fx-spacing: 2;
+    -fx-min-width: 120;
+}
+.header .label.stat-label { -fx-text-fill: rgba(255,255,255,0.7); -fx-font-size: 10px; -fx-font-weight: bold; }
+.header .label.stat-value { -fx-text-fill: white; -fx-font-size: 18px; -fx-font-weight: bold; }
+
+.theme-toggle {
+    -fx-background-color: rgba(255,255,255,0.18);
+    -fx-background-radius: 20;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-padding: 8 14;
+    -fx-cursor: hand;
+}
+.theme-toggle:hover { -fx-background-color: rgba(255,255,255,0.28); }
+
+/* ---------- Panels ---------- */
+
+.content { -fx-padding: 20 24; }
+
+.panel {
+    -fx-background-color: -c-surface;
+    -fx-background-radius: 14;
+    -fx-border-color: -c-border;
+    -fx-border-radius: 14;
+    -fx-padding: 18;
+    -fx-effect: dropshadow(gaussian, -c-shadow, 18, 0.2, 0, 4);
+}
+.panel-header { -fx-alignment: center-left; }
+.app .label.panel-title { -fx-font-size: 15px; -fx-font-weight: bold; }
+
+/* ---------- Search ---------- */
+
+.search {
+    -fx-background-color: -c-surface-2;
+    -fx-background-radius: 10;
+    -fx-border-color: -c-border;
+    -fx-border-radius: 10;
+    -fx-padding: 9 12;
+    -fx-text-fill: -c-text;
+    -fx-prompt-text-fill: -c-muted;
+}
+.search:focused { -fx-border-color: -c-accent; }
+
+/* ---------- Card list ---------- */
+
+.card-list {
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
+    -fx-padding: 0;
+}
+.card-list .list-cell {
+    -fx-background-color: transparent;
+    -fx-padding: 4 2;
+}
+.card-list .list-cell .row {
+    -fx-background-color: -c-surface-2;
+    -fx-background-radius: 10;
+    -fx-padding: 10 14;
+    -fx-alignment: center-left;
+    -fx-spacing: 12;
+    -fx-border-color: transparent;
+    -fx-border-width: 0 0 0 4;
+    -fx-border-radius: 10;
+}
+.card-list .list-cell:hover .row { -fx-background-color: -c-accent-soft; }
+.card-list .list-cell:selected .row {
+    -fx-background-color: -c-accent-soft;
+    -fx-border-color: -c-accent;
+}
+.card-list .placeholder-text { -fx-text-fill: -c-muted; }
+
+.avatar {
+    -fx-background-radius: 20;
+    -fx-min-width: 38; -fx-min-height: 38;
+    -fx-max-width: 38; -fx-max-height: 38;
+}
+.app .label.avatar-text { -fx-text-fill: white; -fx-font-weight: bold; -fx-font-size: 13px; }
+.app .label.row-name { -fx-font-size: 14px; -fx-font-weight: bold; }
+.app .label.row-sub  { -fx-text-fill: -c-muted; -fx-font-size: 11px; }
+.app .label.row-balance { -fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: -c-debt; }
+.app .label.row-balance.credit { -fx-text-fill: -c-credit; }
+
+.app .scroll-bar { -fx-background-color: transparent; }
+.app .scroll-bar .thumb { -fx-background-color: -c-border; -fx-background-radius: 6; }
+.app .scroll-bar .increment-button, .app .scroll-bar .decrement-button { -fx-padding: 0; }
+.app .scroll-bar .increment-arrow, .app .scroll-bar .decrement-arrow { -fx-shape: " "; -fx-padding: 0; }
+
+/* ---------- Credit card visual ---------- */
+
+.credit-card {
+    -fx-background-radius: 16;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.25), 20, 0.25, 0, 6);
+}
+.credit-card-content { -fx-padding: 18 20; }
+.chip {
+    -fx-background-color: linear-gradient(to bottom right, #f6d365, #c9a227);
+    -fx-background-radius: 6;
+}
+.app .credit-card .label { -fx-text-fill: white; }
+.app .credit-card .label.cc-rate { -fx-font-size: 12px; -fx-font-weight: bold; -fx-opacity: 0.9; }
+.app .credit-card .label.cc-caption { -fx-font-size: 10px; -fx-opacity: 0.75; -fx-font-weight: bold; }
+.app .credit-card .label.cc-balance { -fx-font-size: 26px; -fx-font-weight: bold; }
+.app .credit-card .label.cc-name { -fx-font-size: 14px; -fx-opacity: 0.95; }
+
+/* ---------- Details ---------- */
+
+.details {
+    -fx-background-color: -c-surface-2;
+    -fx-background-radius: 10;
+    -fx-padding: 12 14;
+}
+.app .label.field { -fx-text-fill: -c-muted; }
+.app .label.value { -fx-font-weight: bold; -fx-text-fill: -c-debt; }
+.app .label.value.credit { -fx-text-fill: -c-credit; }
+.app .label.value.neutral { -fx-text-fill: -c-text; }
+
+/* ---------- Buttons ---------- */
+
+.btn {
+    -fx-background-radius: 9;
+    -fx-border-radius: 9;
+    -fx-padding: 8 14;
+    -fx-font-weight: bold;
+    -fx-cursor: hand;
+}
+.btn-primary {
+    -fx-background-color: linear-gradient(to right, -c-accent, -c-accent-2);
+    -fx-text-fill: white;
+}
+.btn-primary:hover { -fx-opacity: 0.9; }
+.btn-primary:pressed { -fx-opacity: 0.8; }
+.btn-ghost {
+    -fx-background-color: -c-surface-2;
+    -fx-border-color: -c-border;
+    -fx-text-fill: -c-text;
+}
+.btn-ghost:hover { -fx-background-color: -c-accent-soft; -fx-border-color: -c-accent; }
+.btn-danger {
+    -fx-background-color: -c-danger-soft;
+    -fx-text-fill: -c-danger;
+}
+.btn-danger:hover { -fx-background-color: -c-danger; -fx-text-fill: white; }
+.btn-large { -fx-padding: 12 14; -fx-font-size: 14px; }
+.btn:disabled { -fx-opacity: 0.4; }
+
+/* ---------- Status bar ---------- */
+
+.status-bar {
+    -fx-padding: 10 24;
+    -fx-alignment: center-left;
+    -fx-background-color: -c-surface;
+    -fx-border-color: -c-border transparent transparent transparent;
+}
+.app .label.status-text { -fx-text-fill: -c-muted; -fx-font-size: 12px; }
+.app .label.author { -fx-text-fill: -c-accent; -fx-font-weight: bold; }
+
+/* ---------- Dialogs ---------- */
+
+.dialog-pane {
+    -fx-background-color: -c-surface;
+}
+.dialog-pane > .header-panel {
+    -fx-background-color: linear-gradient(to right, #4338ca, #6d28d9);
+    -fx-padding: 14 20;
+}
+.dialog-pane > .header-panel .label { -fx-text-fill: white; -fx-font-size: 14px; -fx-font-weight: bold; }
+.dialog-pane .label { -fx-text-fill: -c-text; }
+.dialog-pane .label.error { -fx-text-fill: -c-danger; }
+.dialog-pane .text-field {
+    -fx-background-color: -c-surface-2;
+    -fx-background-radius: 8;
+    -fx-border-color: -c-border;
+    -fx-border-radius: 8;
+    -fx-padding: 8 10;
+    -fx-text-fill: -c-text;
+    -fx-prompt-text-fill: -c-muted;
+}
+.dialog-pane .text-field:focused { -fx-border-color: -c-accent; }
+.dialog-pane .radio-button { -fx-text-fill: -c-text; }
+.dialog-pane > .button-bar .button {
+    -fx-background-radius: 9;
+    -fx-padding: 7 16;
+    -fx-font-weight: bold;
+    -fx-cursor: hand;
+    -fx-background-color: -c-surface-2;
+    -fx-border-color: -c-border;
+    -fx-border-radius: 9;
+    -fx-text-fill: -c-text;
+}
+.dialog-pane > .button-bar .button:default {
+    -fx-background-color: linear-gradient(to right, -c-accent, -c-accent-2);
+    -fx-border-color: transparent;
+    -fx-text-fill: white;
+}
